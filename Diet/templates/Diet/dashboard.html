@@ -1,0 +1,23 @@
+{% extends 'Diet/base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Total Stock: {{ total_stock }}</p>
+
+<h3>Low Stock Alerts</h3>
+<ul>
+    {% for drug in low_stock %}
+        <li>{{ drug.name }} - {{ drug.quantity }} left</li>
+    {% empty %}
+        <li>No low stock alerts</li>
+    {% endfor %}
+</ul>
+
+<h3>Expiry Alerts</h3>
+<ul>
+    {% for drug in expiry_alert %}
+        <li>{{ drug.name }} - Expiry: {{ drug.expiry_date }}</li>
+    {% empty %}
+        <li>No expiry alerts</li>
+    {% endfor %}
+</ul>
+{% endblock %}

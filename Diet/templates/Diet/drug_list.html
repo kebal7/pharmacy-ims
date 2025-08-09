@@ -1,0 +1,92 @@
+{% extends 'Diet/base.html' %}
+
+{% block content %}
+<style>
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 15px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    h2 {
+        margin-bottom: 15px;
+    }
+    a {
+        color: #007BFF;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background: #f4f4f4;
+    }
+    tr:nth-child(even) {
+        background: #fafafa;
+    }
+    tr:hover {
+        background: #f1f1f1;
+    }
+</style>
+
+<div class="container">
+    <h2>Drug List</h2>
+    <a href="{% url 'add_drug' %}">Add New Drug</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Batch No</th>
+                <th>Expiry Date</th>
+                <th>Days Remaining</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drug in drugs %}
+            <tr>
+                <td>{{ drug.name }}</td>
+                <td>{{ drug.description }}</td>
+                <td>{{ drug.batch_number }}</td>
+                <td>{{ drug.expiry_date }}</td>
+                <td>
+                    {% if drug.expiry_days_remaining %}
+                        {% if drug.expiry_days_remaining > 30 %}
+                            <span style="color: green;">{{ drug.expiry_days_remaining }} days</span>
+                        {% elif drug.expiry_days_remaining > 0 %}
+                            <span style="color: orange;">{{ drug.expiry_days_remaining }} days</span>
+                        {% else %}
+                            <span style="color: red;">Expired</span>
+                        {% endif %}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'drug_update' drug.pk %}">Edit</a> |
+                    <a href="{% url 'drug_delete' drug.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No drugs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
